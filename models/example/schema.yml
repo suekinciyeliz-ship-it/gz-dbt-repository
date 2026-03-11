@@ -1,21 +1,35 @@
 
 version: 2
 
-models:
-    - name: my_first_dbt_model
-      description: "A starter dbt model"
-      columns:
-          - name: id
-            description: "The primary key for this table"
-            tests:
-                - unique
-                - not_null
+sources:
+  - name: raw
+    schema: gz_raw_data
+    tables:
+      - name: sales
+        identifier: raw_gz_sales
+      - name: product
+        identifier: raw_gz_product
+      - name: ship
+        identifier: raw_gz_ship
 
-    - name: my_second_dbt_model
-      description: "A starter dbt model"
-      columns:
-          - name: id
-            description: "The primary key for this table"
-            tests:
-                - unique
-                - not_null
+
+
+        version: 2
+
+models:
+  - name: my_first_dbt_model
+    description: "Sales tablosu ve ürün/ship bilgileri ile birleştirilmiş model"
+    columns:
+      - name: id
+        description: "Satışın birincil anahtarı"
+        tests:
+          - unique
+          - not_null
+      - name: product_id
+        description: "Ürün ID"
+      - name: product_name
+        description: "Ürün adı"
+      - name: quantity
+        description: "Satış miktarı"
+      - name: ship_date
+        description: "Gönderim tarihi"
